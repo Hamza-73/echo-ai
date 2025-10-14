@@ -2,8 +2,9 @@
 
 import React from "react";
 import { ThemeProvider as NextThemesProvider } from "next-themes";
-import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { SidebarProvider } from "@/components/ui/sidebar";
 import { AppSidebar } from "./_components/AppSidebar";
+import AppHeader from "./_components/AppHeader";
 
 export default function Provider({ children, ...props }) {
   return (
@@ -15,9 +16,11 @@ export default function Provider({ children, ...props }) {
       {...props}
     >
       <SidebarProvider>
-        <AppSidebar/>
-        <SidebarTrigger />
-        {children}
+        <AppSidebar />
+        <div className="w-full">
+          <AppHeader />
+          {children}
+        </div>
       </SidebarProvider>
     </NextThemesProvider>
   );
