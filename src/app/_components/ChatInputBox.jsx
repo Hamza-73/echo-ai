@@ -10,7 +10,7 @@ export default function ChatInputBox() {
       <div className="-z-10">
         <AiMultiModel/>
       </div>
-      <div className="fixed bottom-4 flex left-0 w-full justify-center items-center z-10">
+      <div className="fixed bottom-4 flex left-0 w-full justify-center items-center z-0">
         <div className="w-full border border-gray-400 rounded-xl shadow-lg max-w-2xl p-4">
           <Textarea
             placeholder="Ask me anything...."

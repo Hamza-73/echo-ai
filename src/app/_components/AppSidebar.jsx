@@ -7,13 +7,16 @@ import {
   SidebarGroup,
   SidebarHeader,
 } from "@/components/ui/sidebar";
-import { Moon, Sun } from "lucide-react";
+import { SignInButton, SignOutButton, useUser } from "@clerk/nextjs";
+import { Moon, Sun, User2, Zap } from "lucide-react";
 import { useTheme } from "next-themes";
 import Image from "next/image";
+import UsageCreditProgress from "./UsageCreditProgress";
 
 export function AppSidebar() {
   const { theme, setTheme } = useTheme();
   const toggleTheme = () => setTheme(theme === "light" ? "dark" : "light");
+  const { user } = useUser();
 
   return (
     <Sidebar>
@@ -30,17 +33,29 @@ export function AppSidebar() {
               />
               <span className="font-semibold text-xl">Echo AI</span>
             </div>
-            <Button
-              variant={"ghost"}
-              onClick={toggleTheme}
-              className={"cursor-pointer"}
-            >
-              {theme === "light" ? <Sun /> : <Moon />}
-            </Button>
+            <SignInButton mode="modal">
+              <Button
+                variant={"ghost"}
+                onClick={toggleTheme}
+                className={"cursor-pointer"}
+              >
+                {theme === "light" ? <Sun /> : <Moon />}
+              </Button>
+            </SignInButton>
           </div>
-          <Button className={"mt-7 w-full cursor-pointer"} size={"lg"}>
-            + New Chat
-          </Button>
+          {user ? (
+            <Button className={"mt-7 w-full cursor-pointer"} size={"lg"}>
+              + New Chat
+            </Button>
+          ) : (
+            <div>
+              <SignInButton mode="modal">
+                <Button className={"mt-7 w-full cursor-pointer"} size={"lg"}>
+                  + New Chat
+                </Button>
+              </SignInButton>
+            </div>
+          )}
         </div>
       </SidebarHeader>
       <SidebarContent>
@@ -49,10 +64,23 @@ export function AppSidebar() {
           <p className="text-sm text-gray-500">Sign In to start Chat</p>
         </SidebarGroup>
       </SidebarContent>
-      <SidebarFooter>
-        <div className="p-3 mb-10">
-          <Button className={"w-full cursor-pointer"}>Sign In/Sign Up</Button>
-        </div>
+      <SidebarFooter className="relative z-10 mb-10">
+        {!user ? (
+          <SignInButton mode="modal">
+            <Button className={"w-full cursor-pointer"}>Sign In/Sign Up</Button>
+          </SignInButton>
+        ) : (
+          <div className="">
+            <UsageCreditProgress />
+            <Button className={"w-full mb-3"}>
+              {" "}
+              <Zap /> Upgrade Plan
+            </Button>
+            <Button className={"flex"} variant={"ghost"}>
+              <User2 /> <h2>Settings</h2>
+            </Button>
+          </div>
+        )}
       </SidebarFooter>
     </Sidebar>
   );
